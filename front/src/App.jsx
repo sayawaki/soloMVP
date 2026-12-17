@@ -1,22 +1,206 @@
 import "./App.css";
 import { useEffect, useState } from "react";
+import { MealForm } from "./Form";
+import { SettingForm } from "./Setting";
+import { MealList } from "./List";
+import { MealSummary } from "./Summary";
+import { MealGraph } from "./graph";
 
 function App() {
-  const [message, setMessage] = useState();
+  const [meals, setMeal] = useState([]);
+  console.log(meals);
+  const [date, setDate] = useState(""); //使ってるのか分からない
+  const [category, setCategory] = useState("");
+  const [store, setStore] = useState("");
+  const [food, setFood] = useState("");
+  const [price, setPrice] = useState("");
+  const [kcal, setKcal] = useState("");
 
-  // useEffect(() => {
-  //   fetch("/api")
-  //     .then((res) => res.text())
-  //     .then((data) => setMessage(data));
-  // }, []);
-  // return <div className="App">Message from the backend: {message}</div>;
+  const [dayBudget, setDayBudget] = useState(""); //1日の予算上限
+  const [subjectDay, setSubjectDay] = useState(20); //対象の日数(出勤日)
 
+  //fetchでデータを読み込んでくる ok
   useEffect(() => {
-    fetch("/api")
-      .then((res) => res.text())
-      .then((data) => setMessage(data));
+    async function loadDatabase() {
+      try {
+        const res = await fetch("/api");
+        // console.log(res);
+        const allMealData = await res.json();
+        console.log(allMealData); //[{}, {}, {}]の形
+        setMeal(allMealData);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    loadDatabase();
   }, []);
-  return <div className="App"> {message}</div>;
+
+  //日付をyyyy/mm/dd形式にする(DBの日付と誤差があるのは一旦無視)
+  const formatData = (eat_date) => {
+    return new Date(eat_date).toLocaleDateString("ja-jp", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  };
+  //今日の分だけをリストに表示したい（リストと今日の自己負担額）
+  const now = new Date();
+  const today = formatData(now); //上で作った関数を使用してyyyy/mm/dd形式にしている
+  const todayLists = meals.filter(
+    (list) => formatData(list.eat_date) === today,
+  );
+  console.log(todayLists); //[{}, {}, {}]
+
+  //今月の分だけを絞り込んで表示する（今月の自己負担額と今月の平均摂取カロリー）
+  const now2 = new Date();
+  const month = formatData(now); //yyyy/mm/dd
+  // console.log(month);
+  const thisMonth = month.slice(0, 7); //yyyy/mm
+  // console.log(thisMonth);
+  const monthLists = meals.filter(
+    (list) => formatData(list.eat_date).slice(0, 7) === thisMonth,
+  );
+  console.log(monthLists); //[{}, {}, {}]
+
+  //出社日数の計算
+  const officeDay = new Set(monthLists.map((list) => formatData(list.eat_date)))
+    .size;
+  console.log(officeDay);
+
+  // 1日分の合計金額の計算
+  const totalDayPrice = todayLists.reduce(
+    (acc, cur) => acc + Number(cur.price),
+    0,
+  );
+  // console.log(totalDayPrice);
+
+  // 1日分の合計金額から700円の控除をした後の計算
+  const totalDayPriceSubtract700 = totalDayPrice - 700;
+  // console.log(totalDayPriceSubtract700);
+
+  // 1ヶ月分の合計金額の計算
+  const totalMonthPrice = monthLists.reduce(
+    (acc, cur) => acc + Number(cur.price),
+    0,
+  );
+  // console.log(totalDayPrice);
+
+  // 1ヶ月分の合計控除額の計算
+  const month700 = 700 * officeDay;
+  console.log(month700);
+
+  // 1日分の合計金額から700円の控除をした後の計算
+  const totalMonthPriceSubtract700 = totalMonthPrice - 700 * officeDay;
+  // console.log(totalMonthPriceSubtract700);
+
+  //平均カロリーの計算
+  const aveKcal = Math.floor(
+    monthLists.reduce((acc, cur) => acc + Number(cur.kcal), 0) /
+      monthLists.length,
+  );
+  // console.log(aveKcal);
+
+  //ダイアログ表示　削除したらDBのデータも消えるように
+  const handleDelete = async (id) => {
+    const result = window.confirm("本当に削除しますか？");
+    if (!result) return;
+    try {
+      const res = await fetch(`/api/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setMeal(meals.filter((m) => m.id !== id));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  //DBに新規登録 ok?
+  const handleAdd = async (id) => {
+    //今日の日付取得はおk
+    const now = new Date();
+    const today = now.toLocaleDateString("sv-SE");
+    console.log(today);
+    try {
+      const res = await fetch(`/api`, {
+        //fecthしたレスポンスが返ってくる(server.jsからかえってきたもの)
+        // req
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          eat_date: today,
+          category: category,
+          store_name: store,
+          food_name: food,
+          price: Number(price),
+          kcal: Number(kcal),
+          //req
+        }),
+      });
+      if (res.ok) {
+        const newMealData = await res.json();
+        console.log(newMealData);
+        //mealsは今の状況では空なのでそこに入れる処理を書く
+        setMeal([...meals, newMealData]);
+        setCategory("");
+        setStore("");
+        setFood("");
+        setPrice("");
+        setKcal("");
+      }
+    } catch (err) {
+      console.error("error");
+    }
+  };
+  return (
+    <>
+      <div>
+        <h1>🍽️ WEWORK MEAL LOG</h1>
+        <MealSummary
+          totalDayPriceSubtract700={totalDayPriceSubtract700}
+          totalDayPrice={totalDayPrice}
+          totalMonthPriceSubtract700={totalMonthPriceSubtract700}
+          totalMonthPrice={totalMonthPrice}
+          month700={month700}
+          aveKcal={aveKcal}
+        />
+        <MealForm
+          date={date}
+          setDate={setDate}
+          category={category}
+          setCategory={setCategory}
+          store={store}
+          setStore={setStore}
+          food={food}
+          setFood={setFood}
+          price={price}
+          setPrice={setPrice}
+          kcal={kcal}
+          setKcal={setKcal}
+          handleAdd={handleAdd}
+        />
+        <SettingForm
+          dayBudget={dayBudget}
+          setDayBudget={setDayBudget}
+          subjectDay={subjectDay}
+          setSubjectDay={setSubjectDay}
+        />
+        <MealGraph
+          totalDayPriceSubtract700={totalDayPriceSubtract700}
+          dayBudget={dayBudget}
+          totalMonthPriceSubtract700={totalMonthPriceSubtract700}
+          monthBudget={monthBudget}
+        />
+        <MealList
+          today={today}
+          todayLists={todayLists}
+          formatData={formatData}
+          handleDelete={handleDelete}
+        />
+      </div>
+    </>
+  );
 }
 
 export default App;

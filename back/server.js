@@ -21,6 +21,8 @@ app.get("/api", async (req, res) => {
 
 //新規登録した場合
 app.post("/api", async (req, res) => {
+  // const now = new Date();
+  // const today = now.toLocaleDateString("sv-SE");
   const { eat_date, category, store_name, food_name, price, kcal } = req.body;
   const [newMeal] = await knex("meal")
     .insert({
@@ -46,11 +48,3 @@ app.delete("/api/:id", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-
-// table.increments("id").primary();
-// table.date("eat_date").notNullable();
-// table.string("category").notNullable();
-// table.string("store_name").notNullable();
-// table.string("food_name").notNullable();
-// table.integer("price").notNullable();
-// table.integer("kcal");
