@@ -4,7 +4,8 @@ import { MealForm } from "./Form";
 import { SettingForm } from "./Setting";
 import { MealList } from "./List";
 import { MealSummary } from "./Summary";
-import { MealGraph } from "./graph";
+import { MealGraph } from "./Graph";
+import { BudgetAlert } from "./Alert";
 
 function App() {
   const [meals, setMeal] = useState([]);
@@ -16,8 +17,21 @@ function App() {
   const [price, setPrice] = useState("");
   const [kcal, setKcal] = useState("");
 
-  const [dayBudget, setDayBudget] = useState(""); //1日の予算上限
-  const [subjectDay, setSubjectDay] = useState(20); //対象の日数(出勤日)
+  //更新しても消えないようにしたい
+  const [dayBudget, setDayBudget] = useState(() => {
+    return JSON.parse(localStorage.getItem("dayBudget") ?? "");
+  }); // 1日の予算上限
+  const [subjectDay, setSubjectDay] = useState(() => {
+    return JSON.parse(localStorage.getItem("subjectDay") ?? 20);
+  }); //対象の日数(出勤日)
+
+  //データをローカルストレージに保存
+  useEffect(() => {
+    localStorage.setItem("dayBudget", JSON.stringify(dayBudget));
+  }, [dayBudget]);
+  useEffect(() => {
+    localStorage.setItem("subjectDay", JSON.stringify(subjectDay));
+  }, [subjectDay]);
 
   //fetchでデータを読み込んでくる ok
   useEffect(() => {
@@ -52,15 +66,16 @@ function App() {
   console.log(todayLists); //[{}, {}, {}]
 
   //今月の分だけを絞り込んで表示する（今月の自己負担額と今月の平均摂取カロリー）
-  const now2 = new Date();
-  const month = formatData(now); //yyyy/mm/dd
-  // console.log(month);
-  const thisMonth = month.slice(0, 7); //yyyy/mm
+  const thisMonth = today.slice(0, 7); //yyyy/mm
   // console.log(thisMonth);
   const monthLists = meals.filter(
     (list) => formatData(list.eat_date).slice(0, 7) === thisMonth,
   );
   console.log(monthLists); //[{}, {}, {}]
+
+  //⚪︎月形式
+  const onlyMonth = today.slice(5, 7);
+  // console.log(onlyMonth);
 
   //出社日数の計算
   const officeDay = new Set(monthLists.map((list) => formatData(list.eat_date)))
@@ -100,6 +115,9 @@ function App() {
   );
   // console.log(aveKcal);
 
+  //月の予算上限
+  const monthBudget = Number(dayBudget) * Number(subjectDay);
+
   //ダイアログ表示　削除したらDBのデータも消えるように
   const handleDelete = async (id) => {
     const result = window.confirm("本当に削除しますか？");
@@ -113,6 +131,29 @@ function App() {
       console.error(err);
     }
   };
+  //今日どれくらい使っているかの割合を出す
+  const todayRate =
+    totalDayPriceSubtract700 > 0 && Number(dayBudget) > 0
+      ? Math.min(
+          100,
+          Math.floor(
+            (Number(totalDayPriceSubtract700) / Number(dayBudget)) * 100,
+          ),
+        )
+      : 0;
+  console.log(todayRate);
+
+  //今月どれくらい使っているかの割合を出す
+  const monthRate =
+    totalMonthPriceSubtract700 > 0 && Number(monthBudget) > 0
+      ? Math.min(
+          100,
+          Math.floor(
+            (Number(totalMonthPriceSubtract700) / Number(monthBudget)) * 100,
+          ),
+        )
+      : 0;
+  console.log(monthRate);
 
   //DBに新規登録 ok?
   const handleAdd = async (id) => {
@@ -154,52 +195,52 @@ function App() {
     }
   };
   return (
-    <>
-      <div>
-        <h1>🍽️ WEWORK MEAL LOG</h1>
-        <MealSummary
-          totalDayPriceSubtract700={totalDayPriceSubtract700}
-          totalDayPrice={totalDayPrice}
-          totalMonthPriceSubtract700={totalMonthPriceSubtract700}
-          totalMonthPrice={totalMonthPrice}
-          month700={month700}
-          aveKcal={aveKcal}
-        />
-        <MealForm
-          date={date}
-          setDate={setDate}
-          category={category}
-          setCategory={setCategory}
-          store={store}
-          setStore={setStore}
-          food={food}
-          setFood={setFood}
-          price={price}
-          setPrice={setPrice}
-          kcal={kcal}
-          setKcal={setKcal}
-          handleAdd={handleAdd}
-        />
-        <SettingForm
-          dayBudget={dayBudget}
-          setDayBudget={setDayBudget}
-          subjectDay={subjectDay}
-          setSubjectDay={setSubjectDay}
-        />
-        <MealGraph
-          totalDayPriceSubtract700={totalDayPriceSubtract700}
-          dayBudget={dayBudget}
-          totalMonthPriceSubtract700={totalMonthPriceSubtract700}
-          monthBudget={monthBudget}
-        />
-        <MealList
-          today={today}
-          todayLists={todayLists}
-          formatData={formatData}
-          handleDelete={handleDelete}
-        />
-      </div>
-    </>
+    <div>
+      <h1>🍽️ WEWORK MEAL LOG</h1>
+      <BudgetAlert todayRate={todayRate} monthRate={monthRate} />
+      <MealSummary
+        totalDayPriceSubtract700={totalDayPriceSubtract700}
+        totalDayPrice={totalDayPrice}
+        totalMonthPriceSubtract700={totalMonthPriceSubtract700}
+        totalMonthPrice={totalMonthPrice}
+        month700={month700}
+        aveKcal={aveKcal}
+      />
+      <MealForm
+        date={date}
+        setDate={setDate}
+        category={category}
+        setCategory={setCategory}
+        store={store}
+        setStore={setStore}
+        food={food}
+        setFood={setFood}
+        price={price}
+        setPrice={setPrice}
+        kcal={kcal}
+        setKcal={setKcal}
+        handleAdd={handleAdd}
+      />
+      <SettingForm
+        dayBudget={dayBudget}
+        setDayBudget={setDayBudget}
+        subjectDay={subjectDay}
+        setSubjectDay={setSubjectDay}
+        monthBudget={monthBudget}
+      />
+      <MealGraph
+        today={today}
+        onlyMonth={onlyMonth}
+        todayRate={todayRate}
+        monthRate={monthRate}
+      />
+      <MealList
+        today={today}
+        todayLists={todayLists}
+        formatData={formatData}
+        handleDelete={handleDelete}
+      />
+    </div>
   );
 }
 

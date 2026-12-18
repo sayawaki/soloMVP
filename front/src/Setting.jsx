@@ -3,13 +3,13 @@ export function SettingForm({
   setDayBudget,
   subjectDay,
   setSubjectDay,
+  monthBudget,
 }) {
   //一応リロード防止
   function handleSubmit(e) {
     e.preventDefault();
   }
 
-  const monthBudget = Number(dayBudget) * Number(subjectDay);
   return (
     <form onSubmit={handleSubmit}>
       <label>

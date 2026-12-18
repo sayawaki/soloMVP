@@ -19,6 +19,7 @@ export function MealForm({
   //リロード防止
   function handleSubmit(e) {
     e.preventDefault();
+    handleAdd();
   }
 
   return (
@@ -84,9 +85,7 @@ export function MealForm({
       </label>
       <br />
 
-      <Button type="submit" onClick={() => handleAdd()}>
-        + 食事追加
-      </Button>
+      <Button type="submit">+ 食事追加</Button>
     </form>
   );
 }
