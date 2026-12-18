@@ -6,6 +6,7 @@ import { MealList } from "./List";
 import { MealSummary } from "./Summary";
 import { MealGraph } from "./Graph";
 import { BudgetAlert } from "./Alert";
+import Divider from "@mui/material/Divider";
 
 function App() {
   const [meals, setMeal] = useState([]);
@@ -16,6 +17,9 @@ function App() {
   const [food, setFood] = useState("");
   const [price, setPrice] = useState("");
   const [kcal, setKcal] = useState("");
+
+  //月の切り替えをしたい
+  // const [targetMonth, setTargetMonth] = useState(() => {});
 
   //更新しても消えないようにしたい
   const [dayBudget, setDayBudget] = useState(() => {
@@ -118,6 +122,20 @@ function App() {
   //月の予算上限
   const monthBudget = Number(dayBudget) * Number(subjectDay);
 
+  //👇Summary.jsxで使う月間残高と残日数と日当たり使用可能金額
+  //月間残高(今月の予算上限-今月の自己負担額)
+  const monthlyBalance = monthBudget - totalMonthPriceSubtract700;
+  // console.log(monthlyBalance);
+
+  //今月あと何日あるかの計算(対象日数-今日までの出社日数)
+  const remainingDays = subjectDay - officeDay;
+  // console.log(remainingDays);
+
+  //残り日数で日当たり何円使えるかの計算(月間残高/残り日数)
+  const dailyAmount = Math.floor(monthlyBalance / remainingDays);
+  // console.log(dailyAmount);
+  //👆
+
   //ダイアログ表示　削除したらDBのデータも消えるように
   const handleDelete = async (id) => {
     const result = window.confirm("本当に削除しますか？");
@@ -197,6 +215,15 @@ function App() {
   return (
     <div>
       <h1>🍽️ WEWORK MEAL LOG</h1>
+      <Divider textAlign="left">Setting</Divider>
+      <SettingForm
+        dayBudget={dayBudget}
+        setDayBudget={setDayBudget}
+        subjectDay={subjectDay}
+        setSubjectDay={setSubjectDay}
+        monthBudget={monthBudget}
+      />
+      <Divider textAlign="left">SUMMARY</Divider>
       <BudgetAlert todayRate={todayRate} monthRate={monthRate} />
       <MealSummary
         totalDayPriceSubtract700={totalDayPriceSubtract700}
@@ -205,7 +232,12 @@ function App() {
         totalMonthPrice={totalMonthPrice}
         month700={month700}
         aveKcal={aveKcal}
+        monthlyBalance={monthlyBalance}
+        remainingDays={remainingDays}
+        dailyAmount={dailyAmount}
       />
+      {/* 区切り線 */}
+      <Divider textAlign="left">Meal Addition Form</Divider>
       <MealForm
         date={date}
         setDate={setDate}
@@ -221,19 +253,14 @@ function App() {
         setKcal={setKcal}
         handleAdd={handleAdd}
       />
-      <SettingForm
-        dayBudget={dayBudget}
-        setDayBudget={setDayBudget}
-        subjectDay={subjectDay}
-        setSubjectDay={setSubjectDay}
-        monthBudget={monthBudget}
-      />
+      <Divider textAlign="left">Progress</Divider>
       <MealGraph
         today={today}
         onlyMonth={onlyMonth}
         todayRate={todayRate}
         monthRate={monthRate}
       />
+      <Divider textAlign="left">Today’s food log</Divider>
       <MealList
         today={today}
         todayLists={todayLists}

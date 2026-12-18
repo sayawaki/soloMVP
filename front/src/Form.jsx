@@ -1,6 +1,16 @@
-import { Button } from "@mui/material";
-import { Input } from "@mui/material";
+import {
+  Button,
+  Input,
+  InputAdornment,
+  TextField,
+  MenuItem,
+  Typography,
+  Box,
+  Paper,
+  Grid,
+} from "@mui/material";
 
+import RestaurantIcon from "@mui/icons-material/Restaurant";
 export function MealForm({
   // date,
   // setDate,
@@ -23,69 +33,105 @@ export function MealForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label>
-        いつ
-        <select
-          name="selectedCategory"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          required
+    <>
+      <Box component="form" onSubmit={handleSubmit}>
+        <Grid
+          container
+          spacing={2}
+          sx={{ width: "90%", margin: "12px auto", textAlign: "center" }}
         >
-          <option value="">選択してください</option>
-          <option value="朝">朝</option>
-          <option value="昼">昼</option>
-          <option value="夜">夜</option>
-          <option value="間食">間食</option>
-        </select>
-      </label>
-      <br />
-      <label>
-        店舗・レストラン名
-        <Input
-          type="text"
-          placeholder="Bellmart"
-          value={store}
-          onChange={(e) => setStore(e.target.value)}
-          required
-        />
-      </label>
-      <br />
-      <label>
-        食べたもの
-        <Input
-          type="text"
-          placeholder="パン"
-          value={food}
-          onChange={(e) => setFood(e.target.value)}
-          required
-        />
-      </label>
-      <br />
-      <label>
-        金額（円）
-        <Input
-          type="number"
-          placeholder="例:500"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          required
-        />
-      </label>
-      <br />
-      <label>
-        カロリー（Kcal）
-        <Input
-          type="number"
-          placeholder="例:300"
-          value={kcal}
-          onChange={(e) => setKcal(e.target.value)}
-          required
-        />
-      </label>
-      <br />
+          <label>
+            <TextField
+              label="いつ"
+              select
+              name="selectedCategory"
+              value={category}
+              sx={{ width: 300 }}
+              onChange={(e) => setCategory(e.target.value)}
+              required
+            >
+              <MenuItem value="">選択してください</MenuItem>
+              <MenuItem value="朝">朝</MenuItem>
+              <MenuItem value="昼">昼</MenuItem>
+              <MenuItem value="夜">夜</MenuItem>
+              <MenuItem value="間食">間食</MenuItem>
+            </TextField>
+          </label>
+          <br />
+          <label>
+            <TextField
+              label="店舗・レストラン名"
+              type="text"
+              placeholder="Bellmart"
+              value={store}
+              sx={{ width: 300 }}
+              onChange={(e) => setStore(e.target.value)}
+              required
+            />
+          </label>
+          <br />
+          <label>
+            <TextField
+              label="食べたもの"
+              type="text"
+              placeholder="例:パン"
+              value={food}
+              sx={{ width: 300 }}
+              onChange={(e) => setFood(e.target.value)}
+              required
+            />
+          </label>
+          <br />
+          <label>
+            <TextField
+              label="金額"
+              type="number"
+              placeholder="例:500"
+              value={price}
+              sx={{ width: 300 }}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">円</InputAdornment>
+                  ),
+                },
+              }}
+              onChange={(e) => setPrice(e.target.value)}
+              required
+            />
+          </label>
+          <br />
+          <label>
+            <TextField
+              label="カロリー"
+              type="number"
+              placeholder="例:300"
+              value={kcal}
+              sx={{ width: 300 }}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">Kcal</InputAdornment>
+                  ),
+                },
+              }}
+              onChange={(e) => setKcal(e.target.value)}
+              required
+            />
+          </label>
+          <br />
 
-      <Button type="submit">+ 食事追加</Button>
-    </form>
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{ width: 300 }}
+            endIcon={<RestaurantIcon />}
+          >
+            食事追加
+          </Button>
+          {/* variant="contained"で背景色と影がついた塗りつぶしボタン */}
+        </Grid>
+      </Box>
+    </>
   );
 }

@@ -1,4 +1,6 @@
-import { Button } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import IconButton from "@mui/material/IconButton";
+
 export function MealList({ today, todayLists, formatData, handleDelete }) {
   //一応リロード防止
   //   function handleSubmit(e) {
@@ -10,7 +12,7 @@ export function MealList({ today, todayLists, formatData, handleDelete }) {
       <p>{`${today}の食事履歴`}</p>
       <div className="meal_list">
         {todayLists.length > 0 ? (
-          <ul>
+          <ul style={{ listStyle: "none", paddingLeft: 0 }}>
             {todayLists.map((meal) => (
               <li key={meal.id}>
                 {meal.category}
@@ -20,14 +22,15 @@ export function MealList({ today, todayLists, formatData, handleDelete }) {
                 {`${meal.price}円`}
                 {`${meal.kcal}kcal`}
 
-                <Button
+                <IconButton
+                  aria-label="delete"
                   type="button"
                   onClick={() => {
                     handleDelete(meal.id);
                   }}
                 >
-                  🗑️削除
-                </Button>
+                  <DeleteIcon />
+                </IconButton>
               </li>
             ))}
           </ul>
