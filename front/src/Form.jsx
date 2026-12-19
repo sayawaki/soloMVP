@@ -40,13 +40,14 @@ export function MealForm({
           spacing={2}
           sx={{ width: "90%", margin: "12px auto", textAlign: "center" }}
         >
-          <label>
+          <Grid size={4}>
+            {/* 1行の合計が12で3列に分けたいので4 */}
             <TextField
               label="いつ"
               select
               name="selectedCategory"
               value={category}
-              sx={{ width: 300 }}
+              fullWidth
               onChange={(e) => setCategory(e.target.value)}
               required
             >
@@ -56,39 +57,39 @@ export function MealForm({
               <MenuItem value="夜">夜</MenuItem>
               <MenuItem value="間食">間食</MenuItem>
             </TextField>
-          </label>
-          <br />
-          <label>
+          </Grid>
+
+          <Grid size={4}>
             <TextField
               label="店舗・レストラン名"
               type="text"
               placeholder="Bellmart"
               value={store}
-              sx={{ width: 300 }}
+              fullWidth
               onChange={(e) => setStore(e.target.value)}
               required
             />
-          </label>
-          <br />
-          <label>
+          </Grid>
+
+          <Grid size={4}>
             <TextField
               label="食べたもの"
               type="text"
               placeholder="例:パン"
               value={food}
-              sx={{ width: 300 }}
+              fullWidth
               onChange={(e) => setFood(e.target.value)}
               required
             />
-          </label>
-          <br />
-          <label>
+          </Grid>
+
+          <Grid size={4}>
             <TextField
               label="金額"
               type="number"
               placeholder="例:500"
               value={price}
-              sx={{ width: 300 }}
+              fullWidth
               slotProps={{
                 input: {
                   endAdornment: (
@@ -99,15 +100,15 @@ export function MealForm({
               onChange={(e) => setPrice(e.target.value)}
               required
             />
-          </label>
-          <br />
-          <label>
+          </Grid>
+
+          <Grid size={4}>
             <TextField
               label="カロリー"
               type="number"
               placeholder="例:300"
               value={kcal}
-              sx={{ width: 300 }}
+              fullWidth
               slotProps={{
                 input: {
                   endAdornment: (
@@ -118,18 +119,19 @@ export function MealForm({
               onChange={(e) => setKcal(e.target.value)}
               required
             />
-          </label>
-          <br />
-
-          <Button
-            type="submit"
-            variant="contained"
-            sx={{ width: 300 }}
-            endIcon={<RestaurantIcon />}
-          >
-            食事追加
-          </Button>
-          {/* variant="contained"で背景色と影がついた塗りつぶしボタン */}
+          </Grid>
+          <Grid size={4}>
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              sx={{ height: 57 }}
+              endIcon={<RestaurantIcon />}
+            >
+              食事追加
+            </Button>
+            {/* variant="contained"で背景色と影がついた塗りつぶしボタン */}
+          </Grid>
         </Grid>
       </Box>
     </>

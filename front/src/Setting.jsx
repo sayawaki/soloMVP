@@ -26,25 +26,36 @@ export function SettingForm({
   return (
     <>
       <Box component="form" onSubmit={handleSubmit}>
+        {/* サイトそのまま */}
         <Grid
           container
           spacing={2}
-          sx={{ width: "90%", margin: "12px auto", textAlign: "center" }}
+          sx={{ width: "90%", margin: "20px auto", textAlign: "center" }}
         >
           <Grid size="grow">
             <Box>
-              <Typography color="info" variant="subtitle2" sx={{ m: 1 }}>
+              <Typography
+                color="info"
+                variant="body2"
+                sx={{ m: 1, fontWeight: "bold" }}
+              >
                 1日の予算上限（700円控除後）
               </Typography>
               <TextField
-                type="number"
-                placeholder="1000"
-                value={dayBudget}
+                type="text"
+                //入力フォームでカンマ区切りにしたい場合はnumberじゃなくてtextにする
+                placeholder="1,000"
+                value={
+                  dayBudget ? Number(dayBudget).toLocaleString("ja-JP") : ""
+                }
+                // 予算がある場合はカンマ区切りにする。ない場合はnullを何となく入れてみたらおけぽい
+                // カンマ区切りにならなかったのでNumber入れたらなった。type="text"に変えたからNumberに戻している感じ？
                 fullWidth
                 slotProps={{
                   input: {
                     endAdornment: (
                       <InputAdornment position="end">円</InputAdornment>
+                      // 入力フォームの後ろに単位・文字をつけられる
                     ),
                   },
                 }}
@@ -57,8 +68,8 @@ export function SettingForm({
             <Box>
               <Typography
                 color="textSecondary"
-                variant="subtitle2"
-                sx={{ m: 1 }}
+                variant="body2"
+                sx={{ m: 1, fontWeight: "bold" }}
               >
                 対象日数
               </Typography>
@@ -80,11 +91,15 @@ export function SettingForm({
           <br />
           <Grid size="grow">
             <Box>
-              <Typography color="secondary" variant="subtitle2" sx={{ m: 1 }}>
+              <Typography
+                color="secondary"
+                variant="body2"
+                sx={{ m: 1, fontWeight: "bold" }}
+              >
                 今月の予算上限（700円控除後）
               </Typography>
               <TextField
-                value={monthBudget}
+                value={monthBudget.toLocaleString("ja-JP")}
                 fullWidth
                 slotProps={{
                   input: {
