@@ -1,4 +1,4 @@
-import { Alert, Stack } from "@mui/material"; //muiddでalertとstackのコンポーネントをインポート
+import { Alert, Stack } from "@mui/material";
 
 export function BudgetAlert({ todayRate, monthRate }) {
   //App.jsxから渡されている（props）

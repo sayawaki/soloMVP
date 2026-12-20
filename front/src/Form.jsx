@@ -1,19 +1,14 @@
 import {
   Button,
-  Input,
   InputAdornment,
   TextField,
   MenuItem,
-  Typography,
   Box,
-  Paper,
   Grid,
 } from "@mui/material";
 
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 export function MealForm({
-  // date,
-  // setDate,
   category,
   setCategory,
   store,
