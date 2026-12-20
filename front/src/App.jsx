@@ -17,8 +17,11 @@ function App() {
   const [price, setPrice] = useState("");
   const [kcal, setKcal] = useState("");
 
-  //月の切り替えをしたい
-  // const [targetMonth, setTargetMonth] = useState(() => {});
+  //👇月の切り替えをしたい👇　どうやるの😭
+  // 初期値は開いたとき（今日の日付）
+  // const [targetMonth, setTargetMonth] = useState(() => {
+  //   return new Date().toLocaleDateString("sv-SE").slice(0, 7);
+  // });
 
   //👇更新しても消えないようにしたい👇サイトコピペ
   // 🤍1日の予算上限
@@ -50,10 +53,12 @@ function App() {
     //useEffectを使うのは画面表示時に一回だけ実施したいから
     async function loadDatabase() {
       try {
+        // 👇サーバーのmeals受け取り
         const res = await fetch("/api");
         // クライアントからサーバーにデータが欲しいですよーと言うのをリクエストしてその回答が来るのをawaitで待っている。
         if (res.ok) {
           const allMealData = await res.json();
+          // 👆サーバーのmeals受け取り
           // OKだったらサーバーからくるものはJSON形式なのでJSで使えるものに変換している
           setMeal(allMealData);
         } // サーバーからのデータをuseStateの関数に渡している→mealsにも入った

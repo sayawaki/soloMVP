@@ -33,7 +33,6 @@ export function MealGraph({
       >
         {/* 👇左のグラフ */}
         <Grid size="grow">
-          {/* <Paper elevation={1}> */}
           <Box component="section" sx={{ p: 2, border: "1px solid #cfcfcf" }}>
             {/* ↑公式サイトコピペ 波線を実線にしたくらい*/}
             <Stack direction="row" sx={{ justifyContent: "space-between" }}>

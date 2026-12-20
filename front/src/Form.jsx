@@ -30,6 +30,7 @@ export function MealForm({
   return (
     <>
       <Box component="form" onSubmit={handleSubmit}>
+        {/* フォームのところに↑これ必要ってどこかで見た */}
         <Grid
           container
           spacing={2}
@@ -45,12 +46,14 @@ export function MealForm({
               fullWidth
               onChange={(e) => setCategory(e.target.value)}
               required
+              // required必須入力
             >
               <MenuItem value="">選択してください</MenuItem>
               <MenuItem value="朝">朝</MenuItem>
               <MenuItem value="昼">昼</MenuItem>
               <MenuItem value="夜">夜</MenuItem>
               <MenuItem value="間食">間食</MenuItem>
+              {/* 選択できるように */}
             </TextField>
           </Grid>
 

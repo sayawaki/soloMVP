@@ -58,7 +58,7 @@ export function SettingForm({
               />
             </Box>
           </Grid>
-          <br />
+
           <Grid size="grow">
             <Box>
               <Typography
@@ -83,7 +83,7 @@ export function SettingForm({
               />
             </Box>
           </Grid>
-          <br />
+
           <Grid size="grow">
             <Box>
               <Typography
@@ -99,6 +99,7 @@ export function SettingForm({
                 slotProps={{
                   input: {
                     readOnly: true,
+                    // ↑読み書きできないように
                     endAdornment: (
                       <InputAdornment position="end">円</InputAdornment>
                     ),
