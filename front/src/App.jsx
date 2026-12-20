@@ -5,6 +5,7 @@ import { SettingForm } from "./Setting";
 import { MealList } from "./List";
 import { MealSummary } from "./Summary";
 import { MealGraph } from "./Graph";
+import { MealHeader } from "./Header";
 import { BudgetAlert } from "./Alert";
 import Divider from "@mui/material/Divider";
 
@@ -280,9 +281,10 @@ function App() {
 
   return (
     <div>
-      <h1>🍽️ WEWORK MEAL LOG</h1>
-      {/* 区切り線 */}
-      <Divider textAlign="left">Setting</Divider>
+      <MealHeader today={today} />
+      <Divider textAlign="left" sx={{ m: 2 }}>
+        SETTINGS
+      </Divider>
       <SettingForm
         dayBudget={dayBudget}
         setDayBudget={setDayBudget}
@@ -290,7 +292,9 @@ function App() {
         setSubjectDay={setSubjectDay}
         monthBudget={monthBudget}
       />
-      <Divider textAlign="left">SUMMARY</Divider>
+      <Divider textAlign="left" sx={{ m: 2 }}>
+        SUMMARY
+      </Divider>
       <BudgetAlert todayRate={todayRate} monthRate={monthRate} />
       <MealSummary
         totalDayPriceSubtract700={totalDayPriceSubtract700}
@@ -309,7 +313,9 @@ function App() {
         onlyMonth={onlyMonth}
         textColor={textColor}
       />
-      <Divider textAlign="left">Meal Addition Form</Divider>
+      <Divider textAlign="left" sx={{ m: 2 }}>
+        ADD MEAL
+      </Divider>
       <MealForm
         category={category}
         setCategory={setCategory}
@@ -323,7 +329,9 @@ function App() {
         setKcal={setKcal}
         handleAdd={handleAdd}
       />
-      <Divider textAlign="left">Progress</Divider>
+      <Divider textAlign="left" sx={{ m: 2 }}>
+        BUDGET USAGE
+      </Divider>
       <MealGraph
         monthAndDay={monthAndDay}
         onlyMonth={onlyMonth}
@@ -336,7 +344,9 @@ function App() {
         textColor={textColor}
         progressColor={progressColor}
       />
-      <Divider textAlign="left">Today’s food log</Divider>
+      <Divider textAlign="left" sx={{ m: 2 }}>
+        HISTORY
+      </Divider>
       <MealList
         today={today}
         todayLists={todayLists}

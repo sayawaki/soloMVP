@@ -6,7 +6,6 @@ import {
   Box,
   Grid,
 } from "@mui/material";
-
 import RestaurantIcon from "@mui/icons-material/Restaurant";
 export function MealForm({
   category,
