@@ -96,6 +96,11 @@ cd ../back
 npm run dev
 ```
 
+## 参考資料
+
+- [React](https://ja.react.dev/)
+- [Material UI](https://mui.com/)
+
 ## 今後のアップデート
 
 - 前月・翌月 / 前日・翌日のページ切り替え機能
