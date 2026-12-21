@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "cd back && npm start",
     "dev": "nodemon server.js",
     "build": "cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public"
   },
