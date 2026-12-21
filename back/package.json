@@ -11,7 +11,8 @@
     "db:migrate-make": "knex migrate:make",
     "db:seed": "knex seed:run",
     "db:seed-make": "knex seed:make",
-    "db:reset": "knex migrate:rollback --all && knex migrate:latest && knex seed:run"
+    "db:reset": "knex migrate:rollback --all && knex migrate:latest && knex seed:run",
+    "test": "mocha test"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,9 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "chai": "^4.5.0",
+    "chai-http": "^4.4.0",
+    "mocha": "^12.0.3",
     "nodemon": "^3.1.14"
   }
 }
