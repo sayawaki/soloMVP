@@ -6,7 +6,7 @@
   "scripts": {
     "start": "cd back && npm start",
     "dev": "nodemon server.js",
-    "build": "cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public"
+    "build": "cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public && cd ../back && npm install"
   },
   "keywords": [],
   "author": "",
